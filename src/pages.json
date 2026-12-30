@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/",
+    "title": "Noite da Jangada, show com venda de ingressos",
+    "description": "Escolha o ingresso, pague com Pix, cartão, boleto ou carteira e entre com o QR Code no celular."
+  },
+  {
+    "path": "/dados",
+    "title": "Quem vai entrar na Noite da Jangada",
+    "description": "Diga quem compra e quem vai usar cada ingresso. Os dados ficam só no seu navegador."
+  },
+  {
+    "path": "/pagamento",
+    "title": "Pagamento da Noite da Jangada",
+    "description": "Pix, cartão de crédito, cartão de débito, boleto, Google Pay ou Apple Pay. Nada é cobrado de verdade."
+  },
+  {
+    "path": "/meus-ingressos",
+    "title": "Meus ingressos da Noite da Jangada",
+    "description": "Ache a compra pelo código para ver, passar para outra pessoa ou desistir em até 7 dias."
+  },
+  {
+    "path": "/painel",
+    "title": "Painel da Noite da Jangada",
+    "description": "Vendas por meio de pagamento, taxas, o que cai e quando, participantes, lotes e cupons."
+  },
+  {
+    "path": "/portaria",
+    "title": "Portaria da Noite da Jangada",
+    "description": "Leitura do QR Code pela câmera, com resposta em tela cheia, até sem internet."
+  }
+]

@@ -1,0 +1,37 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+/* O azul do mar domina, o coral do céu apoia e o amarelo do sol marca o que se toca. */
+:root {
+  --sea: #1b3fa8;
+  --sea-mid: #16348d;
+  --sea-deep: #11296f;
+  --ink: #0e1f57;
+  --sky: #ff7461;
+  --sky-glow: #ff8d6b;
+  --dusk: #a03a63;
+  --sun: #ffd23f;
+  --sun-soft: #ffe48a;
+  --foam: #eef2fc;
+  --white: #fff;
+
+  --ink-soft: #4a5a8c;
+  --line: #ccd6f0;
+  --field-line: #7d8cbd;
+  --good: #0b7a4b;
+  --bad: #c0202f;
+
+  --font-display: 'Shrikhand', Georgia, serif;
+  --font-text: 'Instrument Sans Variable', system-ui, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --title-sm: 1.75rem;
+  --title-md: clamp(1.8rem, 1.35rem + 2.1vw, 2.65rem);
+
+  --gutter: max(5vw, 1rem);
+  --page: 72.5rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+}
