@@ -22,7 +22,7 @@ const STATUS_LABELS: Record<OrderStatus, string> = {
   refunded: 'Devolvida',
 };
 
-export default function MyTicketsPage() {
+export function MyTicketsPage() {
   const { ledger } = useBoxOffice();
   useRecords();
   const [search] = useSearchParams();

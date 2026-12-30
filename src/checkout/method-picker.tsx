@@ -74,7 +74,7 @@ export function MethodPicker({ order, onPaid }: MethodPickerProps) {
                 <span className={styles.timing}>
                   {isAvailable
                     ? METHOD_TIMING[id]
-                    : 'Fora do ar: o show está perto e o banco pode levar até 2 dias úteis para avisar que o boleto foi pago.'}
+                    : 'Não dá mais tempo: o show está perto e o banco pode levar até 2 dias úteis para avisar que o boleto foi pago.'}
                 </span>
                 {id === 'credit' && <InstallmentTeaser order={order} />}
               </label>

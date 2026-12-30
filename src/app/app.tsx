@@ -2,17 +2,21 @@
 
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Router, Switch, useLocation } from 'wouter';
+import { DetailsPage } from '../checkout/details-page';
+import { PaymentPage } from '../checkout/payment-page';
 import { DemoBar } from '../demo/demo-bar';
+import { MyTicketsPage } from '../my-tickets/my-tickets-page';
 import pages from '../pages.json';
 import { HomePage } from '../site/home/home-page';
 import { NotFoundPage } from '../site/not-found-page';
 import { useBoxOffice } from './box-office-context';
 
-const DetailsPage = lazy(() => import('../checkout/details-page'));
-const PaymentPage = lazy(() => import('../checkout/payment-page'));
-const MyTicketsPage = lazy(() => import('../my-tickets/my-tickets-page'));
-const PanelPage = lazy(() => import('../panel/panel-page'));
-const GatePage = lazy(() => import('../gate/gate-page'));
+/** O painel e a portaria não pesam na primeira tela, mas chegam antes de alguém tocar neles. */
+const loadPanel = () => import('../panel/panel-page');
+const loadGate = () => import('../gate/gate-page');
+const PanelPage = lazy(loadPanel);
+const GatePage = lazy(loadGate);
+const PRELOAD_DELAY = 1500;
 
 const HOLD_CHECK_INTERVAL = 5000;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -25,11 +29,16 @@ export function App() {
     return () => clearInterval(timer);
   }, [ledger]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => void Promise.all([loadPanel(), loadGate()]), PRELOAD_DELAY);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <Router base={basePath}>
       <PageTitle />
       <DemoBar />
-      <Suspense fallback={null}>
+      <Suspense fallback={<main style={{ minHeight: '100vh' }} />}>
         <Switch>
           <Route path="/" component={HomePage} />
           <Route path="/dados/*?" component={DetailsPage} />

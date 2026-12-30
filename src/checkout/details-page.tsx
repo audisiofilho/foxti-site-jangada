@@ -26,7 +26,7 @@ const SAMPLE_NAMES = [
   'Rui Viana',
 ];
 
-export default function DetailsPage() {
+export function DetailsPage() {
   const { checkout } = useBoxOffice();
   const { cart } = useRecords();
   useNow();

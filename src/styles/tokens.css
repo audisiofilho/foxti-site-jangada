@@ -30,8 +30,9 @@
   --title-sm: 1.75rem;
   --title-md: clamp(1.8rem, 1.35rem + 2.1vw, 2.65rem);
 
-  --gutter: max(5vw, 1rem);
   --page: 72.5rem;
+  /* Em tela larga, a margem cresce para faixas e conteúdo ficarem na mesma coluna. */
+  --gutter: max(5vw, 1rem, (100vw - var(--page)) / 2);
   --radius: 0.5rem;
   --radius-lg: 0.75rem;
 }

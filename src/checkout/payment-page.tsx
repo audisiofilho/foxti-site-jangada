@@ -18,7 +18,7 @@ import { DebitWaiting } from './waiting/debit-waiting';
 import { PixWaiting } from './waiting/pix-waiting';
 import { ReviewWaiting } from './waiting/review-waiting';
 
-export default function PaymentPage() {
+export function PaymentPage() {
   const { ledger } = useBoxOffice();
   const { currentOrder } = useRecords();
   const order = currentOrder ? ledger.findOrder(currentOrder) : null;
