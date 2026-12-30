@@ -1,0 +1,159 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+/* Um ingresso de papel: corpo azul, canhoto amarelo e picote entre os dois. */
+.ticket {
+  --notch: 0.75rem;
+
+  display: grid;
+  max-width: 51rem;
+  color: var(--white);
+  break-inside: avoid;
+  print-color-adjust: exact;
+}
+
+.body {
+  position: relative;
+  padding: 1.35rem 1.35rem 1.6rem;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--sea);
+  overflow: hidden;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.art {
+  position: absolute;
+  right: -2.4rem;
+  bottom: -0.25rem;
+  width: 8rem;
+}
+
+.body h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.body dl {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  max-width: 17rem;
+  margin-top: 1.1rem;
+}
+
+.body dt {
+  font-size: var(--text-sm);
+  opacity: 0.88;
+}
+
+.body dd {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.holder dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.document {
+  position: relative;
+  width: fit-content;
+  margin-top: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.stub {
+  display: grid;
+  gap: 0.6rem;
+  place-content: center;
+  justify-items: center;
+  padding: 1.25rem;
+  border-top: 3px dashed var(--sea);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--sun);
+  color: var(--ink);
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.qr {
+  width: 12.5rem;
+  aspect-ratio: 1;
+  border-radius: 0.3rem;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+}
+
+.blocked {
+  max-width: 14rem;
+  padding-block: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.id {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 44rem) {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
+  }
+
+  .body {
+    padding: 1.6rem 1.75rem;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    mask:
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+
+  .art {
+    right: -0.5rem;
+    width: 13rem;
+  }
+
+  .body h3 {
+    font-size: 2.25rem;
+  }
+
+  .stub {
+    border-top: 0;
+    border-left: 3px dashed var(--sea);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+}
+
+/* Na impressão, ingresso inteiro na folha, corpo e canhoto lado a lado. */
+@media print {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
+    margin-bottom: 10mm;
+  }
+
+  .stub {
+    border-top: 0;
+    border-left: 3px dashed var(--sea);
+  }
+}

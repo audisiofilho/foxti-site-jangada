@@ -1,0 +1,63 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.page {
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  min-height: 80vh;
+  margin-inline: auto;
+  padding: 1.75rem var(--gutter) 3.5rem;
+}
+
+.header h1 {
+  font-size: var(--title-md);
+}
+
+.header p {
+  max-width: 62ch;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.15rem;
+  margin: 1.25rem calc(-1 * var(--gutter)) 1.75rem;
+  padding-inline: calc(var(--gutter) - 0.6rem);
+  border-bottom: 1.5px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  flex: none;
+  min-height: 2.9rem;
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs button[aria-selected='true'] {
+  border-color: var(--sky);
+  color: var(--ink);
+}
+
+.content {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.footer {
+  padding: 1.25rem var(--gutter);
+  background: var(--foam);
+}

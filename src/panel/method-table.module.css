@@ -1,0 +1,99 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table thead th {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.table td,
+.table thead th:not(:first-child) {
+  width: 8.5rem;
+  text-align: right;
+}
+
+.table small {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  font-variant-numeric: normal;
+}
+
+.track {
+  display: block;
+  max-width: 34rem;
+  margin-top: 0.35rem;
+}
+
+.bar {
+  display: block;
+  height: 0.6rem;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--sea);
+}
+
+.table tfoot th,
+.table tfoot td {
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 40rem) {
+  .table,
+  .table tbody,
+  .table tfoot {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem 0.5rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tr > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .table tr > th {
+    grid-column: 1 / -1;
+  }
+
+  .table td {
+    width: auto;
+    text-align: left;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    font-weight: 400;
+  }
+}

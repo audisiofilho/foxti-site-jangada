@@ -134,6 +134,11 @@ export class CheckoutDesk {
     return reopened;
   }
 
+  /** Volta a uma compra que ficou para depois, como a do boleto. */
+  resume(code: string): void {
+    this.ledger.commit({ currentOrder: this.ledger.requireOrder(code).code });
+  }
+
   joinWaitlist(entry: Omit<WaitlistEntry, 'at'>): void {
     const { waitlist } = this.ledger.records;
     const known = waitlist.some(

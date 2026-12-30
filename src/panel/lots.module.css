@@ -1,0 +1,72 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.sectors {
+  border-top: 1.5px solid var(--line);
+}
+
+.sector {
+  display: grid;
+  gap: 0.6rem 2rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.meter {
+  height: 0.75rem;
+  border-radius: 4px;
+  background: #d5def6;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--sea);
+}
+
+.counts {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.waitlist li {
+  display: grid;
+  gap: 0 1.5rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.waitlist span {
+  color: var(--ink-soft);
+}
+
+@media (min-width: 52rem) {
+  .sector {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 11rem;
+    align-items: center;
+  }
+
+  .sector > div:first-child,
+  .sector button {
+    grid-row: 1 / 3;
+  }
+
+  .sector button {
+    grid-column: 3;
+  }
+
+  .meter {
+    align-self: end;
+  }
+
+  .counts {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .waitlist li {
+    grid-template-columns: 14rem minmax(0, 1fr) auto;
+  }
+}

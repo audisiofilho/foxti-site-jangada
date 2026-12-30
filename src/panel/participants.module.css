@@ -1,0 +1,88 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.filters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.actions p {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.list {
+  border-top: 1.5px solid var(--line);
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+.list small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.4rem;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+.status[data-status='valid']::before {
+  border-color: var(--sea);
+  background: var(--sea);
+}
+
+.status[data-status='inside']::before {
+  border-color: var(--good);
+  background: var(--good);
+}
+
+.status[data-status='canceled']::before {
+  border-color: var(--bad);
+  border-radius: 0;
+  background: var(--bad);
+}
+
+@media (min-width: 48rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+
+  .list li {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+  }
+}
+
+@media (max-width: 40rem) {
+  .actions button {
+    width: 100%;
+  }
+}

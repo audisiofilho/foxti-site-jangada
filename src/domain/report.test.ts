@@ -9,6 +9,7 @@ import {
   dailySales,
   gateCount,
   occupancyOf,
+  payoutPlan,
   payouts,
   pendingBoletos,
   refundedTotal,
@@ -60,6 +61,13 @@ describe('relatório de vendas', () => {
       { day: '2027-02-03', net: 11_437, orders: 1 },
     ]);
     expect(sum(schedule.map(({ net }) => net))).toBe(salesTotals(orders).net);
+  });
+
+  it('separa o que já caiu do que vem por semana', () => {
+    const plan = payoutPlan(orders, NOW);
+    expect(plan.received).toBe(8911 + 5651);
+    expect(plan.weeks).toEqual([{ from: '2027-02-01', to: '2027-02-05', net: 11_437, orders: 1 }]);
+    expect(plan.received + plan.upcoming).toBe(salesTotals(orders).net);
   });
 
   it('mostra dia sem venda com zero', () => {

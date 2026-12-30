@@ -1,0 +1,19 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.section {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.section h2 {
+  font-family: var(--font-text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.note {
+  max-width: 68ch;
+  color: var(--ink-soft);
+}

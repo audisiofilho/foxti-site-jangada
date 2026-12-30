@@ -1,6 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { addDays, dayOf, type CalendarDay, type Instant } from './calendar';
+import { addDays, dayOf, weekdayOf, type CalendarDay, type Instant } from './calendar';
 import { SECTOR_IDS, type Occupancy, type SectorId } from './lots';
 import { sum, type Cents } from './money';
 import { feeOf, holdsPlaces, netOf, totalOf, type Order } from './order';
@@ -81,6 +81,38 @@ export function payouts(orders: readonly Order[]): Payout[] {
     byDay.set(day, { day, net: current.net + netOf(order), orders: current.orders + 1 });
   }
   return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
+}
+
+export interface PayoutPlan {
+  received: Cents;
+  upcoming: Cents;
+  weeks: { from: CalendarDay; to: CalendarDay; net: Cents; orders: number }[];
+}
+
+const DAYS_IN_WEEK = 7;
+
+function mondayOf(day: CalendarDay): CalendarDay {
+  return addDays(day, -((weekdayOf(day) + DAYS_IN_WEEK - 1) % DAYS_IN_WEEK));
+}
+
+/** O que já caiu até hoje e o que ainda vai cair, semana a semana. */
+export function payoutPlan(orders: readonly Order[], now: Instant): PayoutPlan {
+  const today = dayOf(now);
+  const schedule = payouts(orders);
+  const future = schedule.filter(({ day }) => day > today);
+  const weeks: PayoutPlan['weeks'] = [];
+  for (const { day, net, orders: count } of future) {
+    const from = mondayOf(day);
+    const last = weeks.at(-1);
+    if (last?.from === from) {
+      last.net += net;
+      last.orders += count;
+    } else {
+      weeks.push({ from, to: addDays(from, 4), net, orders: count });
+    }
+  }
+  const upcoming = sum(future.map(({ net }) => net));
+  return { received: sum(schedule.map(({ net }) => net)) - upcoming, upcoming, weeks };
 }
 
 export function pendingBoletos(orders: readonly Order[]): Order[] {
