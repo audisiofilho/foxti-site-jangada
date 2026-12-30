@@ -1,0 +1,17 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+}
+
+.dates dt {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.dates dd {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}

@@ -1,0 +1,89 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.boleto {
+  border: 1.5px solid var(--ink);
+  background: var(--white);
+}
+
+.boleto figcaption {
+  display: flex;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.boleto figcaption > * {
+  padding: 0.6rem 0.9rem;
+}
+
+.boleto figcaption span {
+  border-left: 1.5px solid var(--ink);
+  font-weight: 700;
+}
+
+.boleto dl {
+  display: grid;
+}
+
+.boleto dl > div {
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--field-line);
+}
+
+.boleto dt {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.boleto dd {
+  font-weight: 700;
+}
+
+.line {
+  padding: 0.85rem 0.9rem 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.bars {
+  position: relative;
+  padding: 0.75rem 0.9rem 1rem;
+}
+
+.barcode {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: 4rem;
+}
+
+/* A tarja cobre só o pé das barras: a parte de cima continua legível para o leitor. */
+.bars span {
+  position: absolute;
+  bottom: 1rem;
+  left: 0.9rem;
+  padding: 0.05rem 0.75rem 0.05rem 0;
+  background: var(--white);
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media (min-width: 40rem) {
+  .boleto dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .boleto dl > div:nth-child(odd) {
+    border-right: 1px solid var(--field-line);
+  }
+}
+
+@media (max-width: 40rem) {
+  .actions button {
+    width: 100%;
+  }
+}

@@ -6,6 +6,12 @@ import { percentOf, sum, type BasisPoints, type Cents } from './money';
 export const SECTOR_IDS = ['pista', 'mar', 'deck'] as const;
 export type SectorId = (typeof SECTOR_IDS)[number];
 
+export const SECTOR_NAMES: Record<SectorId, string> = {
+  pista: 'Pista',
+  mar: 'Área do Mar',
+  deck: 'Deck da Duna',
+};
+
 export interface Lot {
   name: string;
   price: Cents;
@@ -52,7 +58,7 @@ export function sectorsFor(eventDay: CalendarDay): Sector[] {
   return [
     {
       id: 'pista',
-      name: 'Pista',
+      name: SECTOR_NAMES.pista,
       detail: 'Areia, palco e barracas a noite toda',
       paused: false,
       lots: [
@@ -63,7 +69,7 @@ export function sectorsFor(eventDay: CalendarDay): Sector[] {
     },
     {
       id: 'mar',
-      name: 'Área do Mar',
+      name: SECTOR_NAMES.mar,
       detail: 'Na frente do palco, com bar próprio',
       paused: false,
       lots: [
@@ -73,7 +79,7 @@ export function sectorsFor(eventDay: CalendarDay): Sector[] {
     },
     {
       id: 'deck',
-      name: 'Deck da Duna',
+      name: SECTOR_NAMES.deck,
       detail: 'Varanda alta, com mesa e garçom',
       paused: false,
       lots: [{ name: 'Lote único', price: 18_000, quantity: 40, endsOn: eventDay }],

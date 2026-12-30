@@ -1,0 +1,69 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.scene {
+  position: absolute;
+  inset: auto auto 0 calc(50% - 36.7rem);
+  width: 50rem;
+  height: 28.4rem;
+  overflow: visible;
+}
+
+.near,
+.far,
+.farther {
+  transform-box: fill-box;
+  transform-origin: 40% 100%;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.far {
+  animation-duration: 5.5s;
+  animation-delay: -2s;
+}
+
+.farther {
+  animation-duration: 6.2s;
+  animation-delay: -4s;
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(-3px) rotate(-1.4deg);
+  }
+
+  to {
+    transform: translateY(5px) rotate(1.6deg);
+  }
+}
+
+/* O sol desce atrás do mar enquanto a página rola. */
+@supports (animation-timeline: scroll()) {
+  .sun {
+    animation: sunset linear both;
+    animation-timeline: scroll();
+    animation-range: 0 90vh;
+  }
+}
+
+@keyframes sunset {
+  to {
+    transform: translateY(300px);
+  }
+}
+
+@media (min-width: 40.0625rem) {
+  .scene {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (min-width: 75.0625rem) {
+  .scene {
+    inset: auto 6vw 0 auto;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1200 / 680;
+  }
+}

@@ -1,0 +1,81 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wide {
+  width: 100%;
+}
+
+.sun {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.sun:disabled {
+  background: #a9b8e6;
+  opacity: 1;
+}
+
+.sun:hover:not(:disabled) {
+  background: var(--sun-soft);
+}
+
+.sea {
+  background: var(--sea);
+  color: var(--white);
+}
+
+.sea:hover:not(:disabled) {
+  background: var(--sea-deep);
+}
+
+.quiet {
+  background: var(--white);
+  color: var(--sea);
+  box-shadow: inset 0 0 0 1.5px var(--sea);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--foam);
+}
+
+.danger {
+  background: var(--bad);
+  color: var(--white);
+}
+
+.danger:hover:not(:disabled) {
+  background: #9c1825;
+}
+
+.text {
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  background: none;
+  color: var(--sea);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.text:hover:not(:disabled) {
+  color: var(--ink);
+}

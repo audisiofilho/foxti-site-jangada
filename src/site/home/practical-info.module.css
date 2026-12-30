@@ -1,0 +1,44 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.info {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(2.25rem, 5vw, 4.25rem) var(--gutter);
+}
+
+.facts {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.questions {
+  margin-top: 1rem;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.questions details {
+  border-top: 1.5px solid var(--line);
+}
+
+.questions summary {
+  padding-block: 0.85rem;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.questions p {
+  max-width: 60ch;
+  padding-bottom: 1.1rem;
+}
+
+@media (min-width: 48rem) {
+  .info {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
