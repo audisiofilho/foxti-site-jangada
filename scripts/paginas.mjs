@@ -2,8 +2,9 @@
 
 // Depois da build, cria um arquivo para cada endereço do site. O GitHub Pages só entrega arquivo:
 // sem isto, abrir /pagamento direto pelo link daria erro 404.
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pages from '../src/pages.json' with { type: 'json' };
 
@@ -36,4 +37,28 @@ for (const page of pages.slice(1)) await save(join(page.path, 'index.html'), ren
 // Endereço que não existe também abre o aplicativo, que mostra a página de erro dele.
 await save('404.html', render({ ...home, title: 'Página não encontrada' }));
 
+/** Tudo o que a portaria precisa para reabrir sem internet. */
+async function filesToKeep() {
+  const entries = await readdir(dist, { recursive: true, withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => relative(dist, join(entry.parentPath, entry.name)).split(sep).join('/'))
+    .filter((file) => !/^(404\.html|sw\.js|compartilhar\.png)$/.test(file))
+    .sort();
+}
+
+async function saveServiceWorker() {
+  const files = await filesToKeep();
+  const hash = createHash('sha256');
+  for (const file of files) hash.update(file).update(await readFile(join(dist, file)));
+  const base = template.match(/href="([^"]*)favicon\.svg"/)[1];
+  const urls = files.map((file) => base + file.replace(/(^|\/)index\.html$/, '$1'));
+  const model = await readFile(new URL('service-worker.js', import.meta.url), 'utf8');
+  const worker = model
+    .replace('__VERSION__', hash.digest('hex').slice(0, 16))
+    .replace("['__FILES__']", JSON.stringify(urls));
+  await writeFile(join(dist, 'sw.js'), worker);
+}
+
+await saveServiceWorker();
 console.log(`Páginas prontas: ${pages.length} endereços e a 404.`);

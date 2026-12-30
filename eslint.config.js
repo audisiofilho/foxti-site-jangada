@@ -67,6 +67,11 @@ export default defineConfig(
   },
   {
     files: ['**/*.{js,mjs}'],
+    ignores: ['scripts/service-worker.js'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['scripts/service-worker.js'],
+    languageOptions: { globals: globals.serviceworker },
   },
 );

@@ -1,0 +1,31 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.search {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.search ul {
+  margin-bottom: 0.5rem;
+}
+
+.search li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid #3a55a8;
+  line-height: 1.35;
+}
+
+.search small {
+  display: block;
+  color: #ccd6f0;
+  font-size: var(--text-sm);
+}
+
+.search button {
+  flex: none;
+}

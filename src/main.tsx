@@ -11,6 +11,7 @@ import { BoxOfficeContext } from './app/box-office-context';
 import { BoxOffice } from './box-office/box-office';
 import { sampleRecords } from './box-office/sample-records';
 import { localRecords } from './browser/local-records';
+import { keepPagesOffline } from './browser/offline';
 import { SimulatedGateway } from './payment/simulated-gateway';
 import { TicketSigner } from './ticket-code/ticket-signer';
 
@@ -32,3 +33,5 @@ createRoot(root).render(
     </BoxOfficeContext>
   </StrictMode>,
 );
+
+keepPagesOffline();

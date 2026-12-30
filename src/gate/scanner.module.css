@@ -1,0 +1,57 @@
+/* © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE. */
+
+.scanner {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(15rem, 38vh, 22rem);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.visible {
+  visibility: visible;
+}
+
+/* Quatro cantos amarelos: a mira que a pessoa já conhece de qualquer leitor. */
+.frame {
+  --corner: linear-gradient(var(--sun), var(--sun));
+  --long: 2.75rem;
+  --thin: 6px;
+
+  position: absolute;
+  height: 78%;
+  aspect-ratio: 1;
+  background:
+    var(--corner) 0 0 / var(--long) var(--thin),
+    var(--corner) 0 0 / var(--thin) var(--long),
+    var(--corner) 100% 0 / var(--long) var(--thin),
+    var(--corner) 100% 0 / var(--thin) var(--long),
+    var(--corner) 0 100% / var(--long) var(--thin),
+    var(--corner) 0 100% / var(--thin) var(--long),
+    var(--corner) 100% 100% / var(--long) var(--thin),
+    var(--corner) 100% 100% / var(--thin) var(--long);
+  background-repeat: no-repeat;
+}
+
+.message {
+  position: relative;
+  max-width: 13rem;
+  font-weight: 500;
+  text-align: center;
+}
