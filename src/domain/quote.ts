@@ -11,9 +11,8 @@ export const MAX_TICKETS_PER_ORDER = 6;
 export type TicketKind = 'full' | 'half';
 export type Cart = Partial<Record<SectorId, Partial<Record<TicketKind, number>>>>;
 
-export interface QuoteLine {
+interface QuoteLine {
   sectorId: SectorId;
-  sectorName: string;
   lotName: string;
   kind: TicketKind;
   count: number;
@@ -29,7 +28,6 @@ export interface PricedTicket {
 }
 
 export interface Quote {
-  lines: QuoteLine[];
   tickets: PricedTicket[];
   subtotal: Cents;
   discount: Cents;
@@ -63,7 +61,6 @@ function linesOf(cart: Cart, offers: readonly SectorOffer[]): QuoteLine[] {
     if (half > offer.halvesLeft) throw new RuleError('half-quota-over');
     const base = {
       sectorId: offer.sector.id,
-      sectorName: offer.sector.name,
       lotName: offer.lot.name,
     };
     const lines: QuoteLine[] = [
@@ -97,7 +94,6 @@ export function quoteCart(
 
   const subtotal = sum(prices.map(({ price }) => price));
   return {
-    lines,
     tickets: prices.map(({ line, price }, index) => ({
       sectorId: line.sectorId,
       lotName: line.lotName,

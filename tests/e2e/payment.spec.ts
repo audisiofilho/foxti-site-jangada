@@ -153,6 +153,13 @@ test('perto do show o boleto some e a tela diz por quê', async ({ page }) => {
   await expect(page.getByText(/o show está perto/)).toBeVisible();
 });
 
+test('na noite do show a venda fecha', async ({ page }) => {
+  await page.goto('./');
+  await advanceClock(page, 'A noite do show');
+  await expect(page.getByText('O show já começou e a venda pela internet fechou')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continuar para os dados' })).toHaveCount(0);
+});
+
 test('cupom desconta a inteira e não acumula com a meia', async ({ page, isMobile }) => {
   await chooseTickets(page, ['Pista, inteira', 'Pista, meia']);
   if (isMobile) await page.locator('summary').first().click();

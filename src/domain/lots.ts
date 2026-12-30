@@ -1,6 +1,6 @@
 // © 2026 Audisio Filho (FoxTI). Todos os direitos reservados. Veja LICENSE.
 
-import { addDays, dayOf, daysBetween, type CalendarDay, type Instant } from './calendar';
+import { addDays, dayOf, type CalendarDay, type Instant } from './calendar';
 import { percentOf, sum, type BasisPoints, type Cents } from './money';
 
 export const SECTOR_IDS = ['pista', 'mar', 'deck'] as const;
@@ -123,8 +123,4 @@ export function offerOf(sector: Sector, { taken, halves }: Occupancy, now: Insta
     halfQuota,
     halvesLeft: Math.max(0, halfQuota - halves),
   };
-}
-
-export function daysLeftInLot(lot: Lot, now: Instant): number {
-  return daysBetween(dayOf(now), lot.endsOn);
 }
